@@ -68,7 +68,7 @@ def on_batch(state, batch):
         return []
     symbols = sorted(state.symbols)
     equity = state.equity
-    if equity <= 0:
+    if equity <= 0 or not symbols:
         return []
     orders = []
 
