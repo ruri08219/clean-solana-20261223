@@ -147,7 +147,12 @@ def on_batch(state, batch):
         except (KeyError, TypeError, ZeroDivisionError):
             continue
         if close > 0:
-            _history.setdefault(symbol, []).append(close)
+            hist = _history.setdefault(symbol, [])
+            hist.append(close)
+            # Bound memory on long runs: keep only the last 256 bars,
+            # far beyond the 72h lookback the strategy actually uses.
+            if len(hist) > 256:
+                del hist[:-256]
 
     if not symbols:
         return []
